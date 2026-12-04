@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJIAN KOSAKATA BAB 1~10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-width: 760px;
+    width: 100%;
+    padding: 30px;
+    position: relative;
+  }
+  h1 { font-size: 1.4em; color: #333; margin-bottom: 6px; text-align: center; }
+  .subtitle { text-align: center; color: #888; font-size: 0.85em; margin-bottom: 20px; }
+
+  .menu { text-align: center; }
+  .menu .btn { margin-top: 12px; }
+  .menu-desc { color: #666; font-size: 0.95em; margin-bottom: 8px; line-height: 1.6; }
+  .badge-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+  .badge {
+    background: #f0f2ff; color: #667eea; padding: 6px 14px; border-radius: 20px;
+    font-size: 0.85em; font-weight: 600;
+  }
+
+  .mode-explanation {
+    background: #f8f9ff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.88em;
+    line-height: 1.65;
+    color: #444;
+    border-left: 4px solid #667eea;
+  }
+  .mode-explanation > strong {
+    color: #667eea;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+  }
+  .mode-explanation .mode-item {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #dde1ff;
+  }
+  .mode-explanation .mode-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .mode-explanation .mode-item strong { color: #333; }
+  .mode-explanation .mode-item small { display: block; color: #666; margin-top: 3px; }
+
+  .session-box {
+    background: #f8f9ff;
+    border: 2px dashed #667eea;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: left;
+  }
+  .session-info { display: flex; align-items: center; gap: 8px; font-size: 0.95em; color: #444; flex-wrap: wrap;}
+  .session-info strong { color: #667eea; font-family: monospace; font-size: 1.1em; background: #e8ecff; padding: 2px 8px; border-radius: 6px;}
+  .session-btn { background: #667eea; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-size: 0.85em; margin-top: 10px; width: 100%; font-weight: bold; transition: 0.2s;}
+  .session-btn:hover { background: #764ba2; }
+
+  .input-group { text-align: left; margin-bottom: 15px; }
+  .input-group label { display: block; font-size: 0.9em; font-weight: 600; color: #444; margin-bottom: 5px; }
+  .input-group input { 
+    width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1em; outline: none; transition: 0.2s;
+  }
+  .input-group input:focus { border-color: #667eea; box-shadow: 0 0 5px rgba(102,126,234,0.3); }
+
+  .progress-bar {
+    height: 8px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%; transition: width 0.3s ease;
+  }
+  .info-row {
+    display: flex; justify-content: space-between; font-size: 0.85em;
+    color: #666; margin-bottom: 12px; font-weight: 600;
+  }
+  .timer-box {
+    background: #fff3cd; color: #856404; padding: 4px 12px; border-radius: 20px;
+    font-weight: 700; font-size: 0.85em; transition: all 0.2s;
+  }
+  .timer-box.warning { background: #f8d7da; color: #721c24; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+
+  .question {
+    font-size: 1.05em; color: #222; margin-bottom: 20px; line-height: 1.75;
+    min-height: 60px;
+    white-space: pre-line;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .option {
+    padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 12px;
+    cursor: pointer; transition: all 0.2s; font-size: 1em; color: #333;
+    background: #fafafa; text-align: left; display: flex; align-items: center; gap: 10px;
+  }
+  .option:hover:not(.disabled) { border-color: #667eea; background: #f0f2ff; transform: translateX(4px); }
+  .option .label { font-weight: 700; color: #667eea; min-width: 22px; }
+  .option.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+  .option.correct .label { color: #28a745; }
+  .option.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .option.wrong .label { color: #dc3545; }
+  .option.disabled { cursor: not-allowed; }
+  .option.selected { border-color: #667eea; background: #e8ecff; }
+
+  .feedback {
+    padding: 12px 14px; border-radius: 10px; font-weight: 600;
+    margin-bottom: 15px; display: none; text-align: left; line-height: 1.6;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: #d4edda; color: #155724; }
+  .feedback.wrong { background: #f8d7da; color: #721c24; }
+  .feedback small { display: block; margin-top: 6px; font-weight: 400; opacity: 0.85; }
+
+  .btn {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    font-size: 1em; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    background: linear-gradient(90deg, #667eea, #764ba2); color: #fff;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn.secondary { background: #eee; color: #333; }
+  .btn.secondary:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .btn-row { display: flex; gap: 10px; }
+
+  .result-screen { text-align: center; display: none; }
+  .result-screen.show { display: block; }
+  .score-big {
+    font-size: 3.5em; font-weight: 800;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin: 10px 0;
+  }
+  .result-detail { color: #666; margin-bottom: 20px; font-size: 1.05em; line-height: 1.6; }
+  .review-list { text-align: left; margin-top: 20px; max-height: 420px; overflow-y: auto; }
+  .review-item { padding: 12px; border-bottom: 1px solid #eee; font-size: 0.9em; }
+  .review-item.correct { border-left: 4px solid #28a745; }
+  .review-item.wrong { border-left: 4px solid #dc3545; }
+  .review-q { font-weight: 600; margin-bottom: 4px; color: #333; white-space: pre-line; }
+  .review-a { color: #666; font-size: 0.9em; }
+  .review-a .ok { color: #28a745; font-weight: 700; }
+  .review-a .no { color: #dc3545; font-weight: 700; }
+  .review-p {
+    color: #444; margin-top: 6px; font-size: 0.88em;
+    background: #f8f9ff; padding: 8px 10px; border-radius: 6px;
+    border-left: 3px solid #667eea;
+  }
+
+  .lb-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.92em; }
+  .lb-table th, .lb-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; }
+  .lb-table th { background: #f0f2ff; color: #667eea; font-weight: 700; }
+  .lb-table tr:nth-child(1) td { font-weight: 700; color: #b8860b; }
+  .lb-empty { color: #999; text-align: center; padding: 30px; font-style: italic; }
+
+  .hidden { display: none !important; }
+
+  .countdown-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 40, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .countdown-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .countdown-number {
+    font-size: 8rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(102,126,234,0.9), 0 0 80px rgba(118,75,162,0.8);
+    line-height: 1;
+    transform: scale(0.4);
+    opacity: 0;
+    letter-spacing: 4px;
+    text-align: center;
+  }
+  .countdown-number.pop {
+    animation: countdownPop 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
+  }
+  .countdown-number.go {
+    font-size: 4.5rem;
+    background: linear-gradient(90deg, #ffd86b, #ff8fb1, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 6px;
+  }
+  @keyframes countdownPop {
+    0%   { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+    40%  { transform: scale(1.15) rotate(2deg); opacity: 1; }
+    70%  { transform: scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1.3) rotate(0deg); opacity: 0; }
+  }
+  .countdown-hint {
+    color: #cfd4ff;
+    font-size: 0.95em;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    opacity: 0;
+    animation: hintFade 1s 0.3s forwards;
+    text-transform: uppercase;
+  }
+  @keyframes hintFade { to { opacity: 0.8; } }
+
+  @media (max-width: 500px) {
+    .container { padding: 20px; }
+    h1 { font-size: 1.2em; }
+    .question { font-size: 1em; }
+    .countdown-number { font-size: 6rem; }
+    .countdown-number.go { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div id="countdown-overlay" class="countdown-overlay">
+    <div id="countdown-number" class="countdown-number"></div>
+    <div class="countdown-hint" id="countdown-hint">Bersiap…</div>
+  </div>
+
+  <div id="menu-screen" class="menu">
+    <h1>🇯🇵 UJIAN KOSAKATA BAB 1~10</h1>
+    <p class="subtitle" id="menu-subtitle">150 Soal • Sumber: KOSAKATA BAB 1~35</p>
+
+    <div class="badge-row">
+      <span class="badge" id="timer-badge">⏱️ Min 30s</span>
+      <span class="badge">🔀 Soal Acak</span>
+      <span class="badge">🏆 Leaderboard</span>
+      <span class="badge">🔊 Suara</span>
+    </div>
+
+    <div class="session-box">
+      <div class="session-info">
+        🗂️ Sesi Aktif: <strong id="session-id-display">Memuat...</strong>
+      </div>
+      <p style="font-size: 0.8em; color: #666; margin-top: 8px;">
+        *Klik tombol di bawah untuk menyalin link sesi ini dan bagikan ke siswa. Semua laporan dari link ini akan dikelompokkan dalam 1 sesi.
+      </p>
+      <button class="session-btn" id="copy-session-btn">📋 Salin Link Sesi</button>
+    </div>
+
+    <div class="input-group">
+      <label>Nama Siswa</label>
+      <input type="text" id="student-name" placeholder="Masukkan nama lengkap..." />
+    </div>
+    <div class="input-group">
+      <label>Kelas</label>
+      <input type="text" id="student-class" placeholder="Contoh: X-A / XII IPA 1" />
+    </div>
+
+    <p class="menu-desc">Pilih mode di bawah ini:</p>
+
+    <div class="mode-explanation">
+      <strong>📖 Penjelasan Mode Latihan &amp; Ujian</strong>
+      <div class="mode-item">
+        <strong>🎯 Mode Latihan (Feedback Langsung)</strong>
+        <small>Setelah memilih jawaban, kamu langsung melihat apakah benar (✅) atau salah (❌), plus <b>penjelasan singkat (💡)</b> di bawahnya. Cocok untuk <b>belajar sambil memahami pola</b>, kesalahan, dan tata bahasa.</small>
+      </div>
+      <div class="mode-item">
+        <strong>📊 Mode Ujian (Hasil di Akhir)</strong>
+        <small>Jawaban <b>tidak</b> diberi feedback selama quiz. Skor dan <b>review lengkap beserta penjelasan</b> baru muncul setelah semua soal selesai. Cocok untuk <b>mengukur pemahaman</b> secara objektif.</small>
+      </div>
+      <div class="mode-item">
+        <strong>📤 Laporan Otomatis</strong>
+        <small>Setelah selesai, nilai akan otomatis dikirim ke Google Sheets dan Email Guru.</small>
+      </div>
+    </div>
+
+    <button class="btn" id="start-normal-btn">🎯 Mode Latihan (Feedback Langsung)</button>
+    <button class="btn secondary" id="start-exam-btn">📊 Mode Ujian (Hasil di Akhir)</button>
+    <button class="btn secondary" id="show-lb-btn">🏆 Lihat Leaderboard</button>
+  </div>
+
+  <div id="quiz-screen" class="hidden">
+    <div class="info-row">
+      <span id="progress-text">Soal 1 / 0</span>
+      <span id="timer-display" class="timer-box">⏱️ 30s</span>
+      <span id="score-text">Skor: 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="question" id="question-text"></div>
+    <div class="options" id="options-container"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn" id="next-btn" disabled>Lanjut →</button>
+  </div>
+
+  <div id="result-screen" class="result-screen">
+    <h1>🎉 Selesai!</h1>
+    <div class="score-big" id="final-score">0</div>
+    <p class="result-detail" id="final-detail"></p>
+    <p id="send-status" style="color: #667eea; font-weight: 600; font-size: 0.9em; margin-bottom: 10px;"></p>
+    <div class="review-list" id="review-list"></div>
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn" id="restart-btn">🔄 Ulangi Quiz</button>
+      <button class="btn secondary" id="back-menu-btn">🏠 Menu</button>
+    </div>
+  </div>
+
+  <div id="lb-screen" class="hidden">
+    <h1>🏆 Leaderboard</h1>
+    <p class="subtitle">Top 10 skor terbaik (tersimpan di browser ini)</p>
+    <div id="lb-content"></div>
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn secondary" id="clear-lb-btn">🗑️ Hapus Semua</button>
+      <button class="btn" id="lb-back-btn">🏠 Menu</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyMRhzfpI6fJRNe2PDoc1lUMiCiKfQrjKUby0W3tDP92O3zpJtdkOFlWHS4Dtcl4E1L/exec';
+
+const CONFIG = {
+  minTimePerQuestion: 30,
+  maxTimePerQuestion: 120,
+  timePerQuestion: 0,
+  shuffleQuestions: true,
+  shuffleOptions: false,
+  soundEnabled: true,
+  leaderboardKey: 'kosakata_bab1_10_leaderboard_v1',
+  maxLeaderboard: 10,
+  examModeDefault: false
+};
+
+let studentName = "";
+let studentClass = "";
+
+function getSessionInfo() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlSesi = urlParams.get('sesi');
+
+  if (urlSesi) {
+    return urlSesi.replace(/[^a-zA-Z0-9_\-]/g, '');
+  } else {
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+    return `SESI-${dateStr}`;
+  }
+}
+
+let CURRENT_SESSION = getSessionInfo();
+
+const QUESTIONS = [
+  { q: "「かいしゃ」の意味は？", o: ["Perusahaan", "Sekolah", "Rumah sakit", "Bank"], a: 0, p: "「かいしゃ」 berarti perusahaan." },
+  { q: "「くに」の意味は？", o: ["Orang", "Nama", "Umur", "Negara"], a: 3, p: "「くに」 berarti negara." },
+  { q: "「やま」の意味は？", o: ["Laut", "Sungai", "Sawah", "Gunung"], a: 3, p: "「やま」 berarti gunung." },
+  { q: "「ライター」の意味は？", o: ["Lampu", "Lilin", "Kertas", "Korek gas"], a: 3, p: "「ライター」 berarti korek gas." },
+  { q: "「みず」の意味は？", o: ["Teh", "Susu", "Air", "Jus"], a: 2, p: "「みず」 berarti air." },
+  { q: "「オートバイ」の意味は？", o: ["Sepeda", "Sepeda motor", "Mobil", "Taksi"], a: 1, p: "「オートバイ」 berarti sepeda motor." },
+  { q: "「こみます」の意味は？", o: ["Penuh/ramai (orang)", "Kosong", "Sepi", "Rusak"], a: 0, p: "「こみます」 berarti penuh atau ramai oleh orang." },
+  { q: "「あそこ」の意味は？", o: ["Di sana (sopan)", "Di sini", "Di situ", "Di mana"], a: 0, p: "「あそこ」 berarti di sana." },
+  { q: "「おだいじに」の意味は？", o: ["Selamat", "Semoga lekas sembuh", "Selamat tinggal", "Silakan"], a: 1, p: "「おだいじに」 digunakan untuk mendoakan semoga lekas sembuh." },
+  { q: "「ぎんこう」の意味は？", o: ["Kantor pos", "Rumah sakit", "Bank", "Perpustakaan"], a: 2, p: "「ぎんこう」 berarti bank." },
+  { q: "「せんせい」の意味は？", o: ["Pelajar", "Dokter", "Guru", "Petani"], a: 2, p: "「せんせい」 berarti guru." },
+  { q: "「プラスドライバー」の意味は？", o: ["Obeng -", "Palu", "Tang", "Obeng +"], a: 3, p: "「プラスドライバー」 berarti obeng plus." },
+  { q: "「コーヒー」の意味は？", o: ["Teh", "Kopi", "Bir", "Susu"], a: 1, p: "「コーヒー」 berarti kopi." },
+  { q: "「そと」の意味は？", o: ["Dalam", "Luar", "Samping", "Antara"], a: 1, p: "「そと」 berarti luar." },
+  { q: "「めがね」の意味は？", o: ["Jam", "Kacamata", "Cermin", "Topi"], a: 1, p: "「めがね」 berarti kacamata." },
+  { q: "「たかい」の意味は？", o: ["Mahal", "Murah", "Rendah", "Bagus"], a: 0, p: "「たかい」 berarti mahal atau tinggi." },
+  { q: "「おいくつ」の意味は？", o: ["Siapa (sopan)", "Berapa umur (sopan)", "Mana (sopan)", "Nama"], a: 1, p: "「おいくつ」 berarti berapa umur, bentuk sopan." },
+  { q: "「ズボン」の意味は？", o: ["Celana", "Rok", "Kemeja", "Dasi"], a: 0, p: "「ズボン」 berarti celana." },
+  { q: "「えき」の意味は？", o: ["Bandara", "Pelabuhan", "Terminal", "Stasiun"], a: 3, p: "「えき」 berarti stasiun." },
+  { q: "「どうして」の意味は？", o: ["Kapan", "Di mana", "Kenapa", "Siapa"], a: 2, p: "「どうして」 berarti kenapa." },
+  { q: "「ごみばこ」の意味は？", o: ["Tempat sampah", "Asbak", "Kulkas", "Kotak"], a: 0, p: "「ごみばこ」 berarti tempat sampah." },
+  { q: "「～から」の意味は？", o: ["Sampai", "Dari", "Di", "Ke"], a: 1, p: "「～から」 berarti dari." },
+  { q: "「どう」の意味は？", o: ["Apa", "Siapa", "Kapan", "Bagaimana"], a: 3, p: "「どう」 berarti bagaimana." },
+  { q: "「パーティー」の意味は？", o: ["Rapat", "Liburan", "Konser", "Pesta"], a: 3, p: "「パーティー」 berarti pesta." },
+  { q: "「これ」の意味は？", o: ["Ini", "Itu", "Itu (jauh)", "Sana"], a: 0, p: "「これ」 berarti ini." },
+  { q: "「コンビニ」の意味は？", o: ["Supermarket", "Minimarket", "Pasar", "Mall"], a: 1, p: "「コンビニ」 berarti minimarket." },
+  { q: "「がっこう」の意味は？", o: ["Rumah", "Kantor", "Sekolah", "Stasiun"], a: 2, p: "「がっこう」 berarti sekolah." },
+  { q: "「しゅうりします」の意味は？", o: ["Membuat", "Memperbaiki", "Memotong", "Mengecat"], a: 1, p: "「しゅうりします」 berarti memperbaiki." },
+  { q: "「～かい」の意味は？", o: ["Jam", "Menit", "Lantai/tingkat", "Hari"], a: 2, p: "「～かい」 berarti lantai atau tingkat." },
+  { q: "「スポーツ」の意味は？", o: ["Musik", "Seni", "Olahraga", "Permainan"], a: 2, p: "「スポーツ」 berarti olahraga." },
+  { q: "「ジャカルタ」の意味は？", o: ["Jepang", "Korea Selatan", "China", "Jakarta"], a: 3, p: "「ジャカルタ」 berarti Jakarta." },
+  { q: "「フォーク」の意味は？", o: ["Garpu", "Sendok", "Pisau", "Sumpit"], a: 0, p: "「フォーク」 berarti garpu." },
+  { q: "「なか」の意味は？", o: ["Dalam", "Luar", "Atas", "Bawah"], a: 0, p: "「なか」 berarti dalam." },
+  { q: "「パンや」の意味は？", o: ["Rumah sakit", "Kantin", "Toko roti", "Pabrik"], a: 2, p: "「パンや」 berarti toko roti." },
+  { q: "「パソコン」の意味は？", o: ["Televisi", "Laptop", "Radio", "Kamera"], a: 1, p: "「パソコン」 berarti laptop atau komputer pribadi." },
+  { q: "「ひま」の意味は？", o: ["Sibuk", "Senggang", "Ramai", "Sepi"], a: 1, p: "「ひま」 berarti senggang atau luang." },
+  { q: "「みます」の意味は？", o: ["Mendengar", "Melihat", "Membaca", "Menulis"], a: 1, p: "「みます」 berarti melihat." },
+  { q: "「いま」の意味は？", o: ["Kemarin", "Besok", "Sekarang", "Nanti"], a: 2, p: "「いま」 berarti sekarang." },
+  { q: "「ひだり」の意味は？", o: ["Kiri", "Kanan", "Depan", "Belakang"], a: 0, p: "「ひだり」 berarti kiri." },
+  { q: "「だれ」の意味は？", o: ["Apa", "Siapa", "Di mana", "Kapan"], a: 1, p: "「だれ」 berarti siapa." },
+  { q: "「シャツ」の意味は？", o: ["Celana", "Rok", "Sepatu", "Baju/kemeja"], a: 3, p: "「シャツ」 berarti baju atau kemeja." },
+  { q: "「ぬります」の意味は？", o: ["Mengebor", "Memotong", "Mengecat", "Memperbaiki"], a: 2, p: "「ぬります」 berarti mengecat atau melapisi." },
+  { q: "「ドイツ」の意味は？", o: ["Italia", "Jerman", "China", "Korea"], a: 1, p: "「ドイツ」 berarti Jerman." },
+  { q: "「ホームシック」の意味は？", o: ["Senang", "Sedih", "Rindu kampung halaman", "Kesepian"], a: 2, p: "「ホームシック」 berarti rindu kampung halaman." },
+  { q: "「きょう」の意味は？", o: ["Hari ini", "Kemarin", "Besok", "Lusa"], a: 0, p: "「きょう」 berarti hari ini." },
+  { q: "「あまり」の意味は？", o: ["Sangat", "Sering", "Sedikit", "Tidak begitu"], a: 3, p: "「あまり」 berarti tidak begitu, biasanya dengan bentuk negatif." },
+  { q: "「カメラ」の意味は？", o: ["Palu", "Tas", "Kamera", "Meja"], a: 2, p: "「カメラ」 berarti kamera." },
+  { q: "「それから」の意味は？", o: ["Sebelumnya", "Selanjutnya", "Sekarang", "Lagi"], a: 1, p: "「それから」 berarti selanjutnya atau kemudian." },
+  { q: "「となり」の意味は？", o: ["Depan", "Belakang", "Antara", "Samping"], a: 3, p: "「となり」 berarti samping atau sebelah." },
+  { q: "「こうじょう」の意味は？", o: ["Perusahaan", "Kantor", "Pabrik", "Asrama"], a: 2, p: "「こうじょう」 berarti pabrik." },
+  { q: "「おめでとう」の意味は？", o: ["Selamat", "Semoga lekas sembuh", "Selamat tinggal", "Hati-hati"], a: 0, p: "「おめでとう」 berarti selamat." },
+  { q: "「ひとり」の意味は？", o: ["Keluarga", "Sendiri/satu orang", "Teman", "Pacar"], a: 1, p: "「ひとり」 berarti sendiri atau satu orang." },
+  { q: "「バレーボール」の意味は？", o: ["Voli", "Sepak bola", "Tenis", "Bulu tangkis"], a: 0, p: "「バレーボール」 berarti bola voli." },
+  { q: "「どこ」の意味は？", o: ["Di mana", "Di sini", "Di situ", "Di sana"], a: 0, p: "「どこ」 berarti di mana." },
+  { q: "「スパナ」の意味は？", o: ["Tang", "Obeng", "Kunci pas", "Palu"], a: 2, p: "「スパナ」 berarti kunci pas." },
+  { q: "「よる」の意味は？", o: ["Malam", "Pagi", "Siang", "Sore"], a: 0, p: "「よる」 berarti malam." },
+  { q: "「まち」の意味は？", o: ["Desa", "Kampung", "Kota", "Jalan"], a: 2, p: "「まち」 berarti kota." },
+  { q: "「アメリカ」の意味は？", o: ["Indonesia", "Amerika", "Karet", "Jakarta"], a: 1, p: "「アメリカ」 berarti Amerika." },
+  { q: "「アイスクリーム」の意味は？", o: ["Kopi", "Jus", "Es krim", "Coklat"], a: 2, p: "「アイスクリーム」 berarti es krim." },
+  { q: "「うえ」の意味は？", o: ["Bawah", "Dalam", "Luar", "Atas"], a: 3, p: "「うえ」 berarti atas." },
+  { q: "「つくえ」の意味は？", o: ["Kursi", "Lemari", "Meja", "Kotak"], a: 2, p: "「つくえ」 berarti meja." },
+  { q: "「プレゼント」の意味は？", o: ["Surat", "Uang", "Bunga", "Hadiah"], a: 3, p: "「プレゼント」 berarti hadiah." },
+  { q: "「アニメ」の意味は？", o: ["Film", "Animasi", "Lagu", "Drama"], a: 1, p: "「アニメ」 berarti animasi." },
+  { q: "「レストラン」の意味は？", o: ["Supermarket", "Bank", "Kantin", "Restoran"], a: 3, p: "「レストラン」 berarti restoran." },
+  { q: "「つかいます」の意味は？", o: ["Menggunakan", "Membuat", "Membeli", "Meminjam"], a: 0, p: "「つかいます」 berarti menggunakan." },
+  { q: "「コンベックス」の意味は？", o: ["Palu", "Meteran gulung", "Kunci pas", "Obeng"], a: 1, p: "「コンベックス」 berarti meteran gulung." },
+  { q: "「さかな」の意味は？", o: ["Ikan", "Daging", "Sayur", "Telur"], a: 0, p: "「さかな」 berarti ikan." },
+  { q: "「こわれます」の意味は？", o: ["Bersih", "Rusak", "Penuh", "Baru"], a: 1, p: "「こわれます」 berarti rusak." },
+  { q: "「テスト」の意味は？", o: ["Tugas", "PR", "Pelajaran", "Tes"], a: 3, p: "「テスト」 berarti tes." },
+  { q: "「とても」の意味は？", o: ["Sangat", "Sedikit", "Tidak", "Cukup"], a: 0, p: "「とても」 berarti sangat." },
+  { q: "「イタリア」の意味は？", o: ["Jerman", "Toilet", "Asrama", "Italia"], a: 3, p: "「イタリア」 berarti Italia." },
+  { q: "「ドライバー」の意味は？", o: ["Palu", "Tang", "Kunci pas", "Obeng"], a: 3, p: "「ドライバー」 berarti obeng." },
+  { q: "「～まで」の意味は？", o: ["Sampai", "Dari", "Kapan", "Jam"], a: 0, p: "「～まで」 berarti sampai." },
+  { q: "「サンダル」の意味は？", o: ["Sepatu", "Kaos kaki", "Topi", "Sandal"], a: 3, p: "「サンダル」 berarti sandal." },
+  { q: "「どなた」の意味は？", o: ["Siapa (sopan)", "Di mana", "Berapa harga", "Kapan"], a: 0, p: "「どなた」 berarti siapa, bentuk sopan." },
+  { q: "「ジュース」の意味は？", o: ["Air", "Susu", "Jus", "Teh"], a: 2, p: "「ジュース」 berarti jus." },
+  { q: "「みぎ」の意味は？", o: ["Kiri", "Kanan", "Atas", "Bawah"], a: 1, p: "「みぎ」 berarti kanan." },
+  { q: "「ここ」の意味は？", o: ["Di sana", "Di situ", "Di sini", "Di mana"], a: 2, p: "「ここ」 berarti di sini." },
+  { q: "「ハンサム」の意味は？", o: ["Tampan", "Cantik", "Ramah", "Rajin"], a: 0, p: "「ハンサム」 berarti tampan." },
+  { q: "「なんがつ」の意味は？", o: ["Bulan berapa", "Tanggal berapa", "Hari apa", "Jam berapa"], a: 0, p: "「なんがつ」 berarti bulan berapa." },
+  { q: "「がくせい」の意味は？", o: ["Guru", "Direktur", "Pegawai", "Pelajar"], a: 3, p: "「がくせい」 berarti pelajar atau mahasiswa." },
+  { q: "「メロン」の意味は？", o: ["Semangka", "Melon", "Pepaya", "Nanas"], a: 1, p: "「メロン」 berarti melon." },
+  { q: "「ねます」の意味は？", o: ["Bangun", "Bekerja", "Belajar", "Tidur"], a: 3, p: "「ねます」 berarti tidur." },
+  { q: "「じょうぎ」の意味は？", o: ["Penghapus", "Pensil", "Penggaris", "Pulpen"], a: 2, p: "「じょうぎ」 berarti penggaris." },
+  { q: "「あれ」の意味は？", o: ["Ini", "Itu (jauh)", "Itu (dekat)", "Di sana"], a: 1, p: "「あれ」 berarti itu, benda yang jauh." },
+  { q: "「たべます」の意味は？", o: ["Makan", "Minum", "Membeli", "Memasak"], a: 0, p: "「たべます」 berarti makan." },
+  { q: "「きょうしつ」の意味は？", o: ["Kantin", "Kantor", "Gudang", "Ruang kelas"], a: 3, p: "「きょうしつ」 berarti ruang kelas." },
+  { q: "「ふゆ」の意味は？", o: ["Musim panas", "Musim dingin", "Musim semi", "Musim gugur"], a: 1, p: "「ふゆ」 berarti musim dingin." },
+  { q: "「ゴム」の意味は？", o: ["Karet", "Amerika", "Orang India", "Negara"], a: 0, p: "「ゴム」 berarti karet." },
+  { q: "「かります」の意味は？", o: ["Meminjamkan", "Memberi", "Meminjam", "Menerima"], a: 2, p: "「かります」 berarti meminjam." },
+  { q: "「かえります」の意味は？", o: ["Datang", "Pergi", "Berjalan", "Pulang"], a: 3, p: "「かえります」 berarti pulang." },
+  { q: "「コピーき」の意味は？", o: ["Printer", "Fax", "Mesin fotokopi", "Komputer"], a: 2, p: "「コピーき」 berarti mesin fotokopi." },
+  { q: "「ハンマー」の意味は？", o: ["Tang", "Obeng", "Palu", "Pisau"], a: 2, p: "「ハンマー」 berarti palu." },
+  { q: "「ナイフ」の意味は？", o: ["Sendok", "Garpu", "Pisau", "Sumpit"], a: 2, p: "「ナイフ」 berarti pisau." },
+  { q: "「あさ」の意味は？", o: ["Malam", "Pagi", "Siang", "Sore"], a: 1, p: "「あさ」 berarti pagi." },
+  { q: "「ドリアン」の意味は？", o: ["Melon", "Durian", "Mangga", "Apel"], a: 1, p: "「ドリアン」 berarti durian." },
+  { q: "「わたし」の意味は？", o: ["Kamu", "Dia", "Saya", "Orang"], a: 2, p: "「わたし」 berarti saya." },
+  { q: "「チョコレート」の意味は？", o: ["Es krim", "Coklat", "Gula", "Roti"], a: 1, p: "「チョコレート」 berarti coklat." },
+  { q: "「した」の意味は？", o: ["Atas", "Depan", "Bawah", "Belakang"], a: 2, p: "「した」 berarti bawah." },
+  { q: "「いくら」の意味は？", o: ["Kapan", "Di mana", "Siapa", "Berapa harga"], a: 3, p: "「いくら」 berarti berapa harga." },
+  { q: "「ペンキ」の意味は？", o: ["Kuas", "Dinding", "Kayu", "Cat"], a: 3, p: "「ペンキ」 berarti cat." },
+  { q: "「うち」の意味は？", o: ["Rumah", "Stasiun", "Sekolah", "Kantor"], a: 0, p: "「うち」 berarti rumah." },
+  { q: "「なまえ」の意味は？", o: ["Umur", "Nama", "Negara", "Alamat"], a: 1, p: "「なまえ」 berarti nama." },
+  { q: "「よく」の意味は？", o: ["Jarang", "Sering", "Tidak pernah", "Kadang-kadang"], a: 1, p: "「よく」 berarti sering." },
+  { q: "「げんば」の意味は？", o: ["Kantor", "Tempat kerja lapangan", "Pabrik", "Gudang"], a: 1, p: "「げんば」 berarti tempat kerja lapangan." },
+  { q: "「スカート」の意味は？", o: ["Celana", "Baju", "Dasi", "Rok"], a: 3, p: "「スカート」 berarti rok." },
+  { q: "「ちがいます」の意味は？", o: ["Berbeda/salah", "Benar", "Sama", "Ada"], a: 0, p: "「ちがいます」 berarti berbeda atau salah." },
+  { q: "「あつい」の意味は？", o: ["Dingin", "Sejuk", "Hangat", "Panas (suhu)"], a: 3, p: "「あつい」 berarti panas, untuk suhu atau cuaca." },
+  { q: "「スーパー」の意味は？", o: ["Supermarket", "Restoran", "Bank", "Pabrik"], a: 0, p: "「スーパー」 berarti supermarket." },
+  { q: "「おしえます」の意味は？", o: ["Meminjam", "Meminjamkan", "Menerima", "Mengajarkan/memberitahu"], a: 3, p: "「おしえます」 berarti mengajarkan atau memberitahu." },
+  { q: "「きます」の意味は？", o: ["Datang", "Pulang", "Pergi", "Berjalan"], a: 0, p: "「きます」 berarti datang." },
+  { q: "「マイナスドライバー」の意味は？", o: ["Obeng +", "Kunci pas", "Obeng -", "Pisau"], a: 2, p: "「マイナスドライバー」 berarti obeng minus." },
+  { q: "「シャープペンシル」の意味は？", o: ["Pensil", "Pulpen", "Penghapus", "Pensil mekanik"], a: 3, p: "「シャープペンシル」 berarti pensil mekanik." },
+  { q: "「ネクタイ」の意味は？", o: ["Topi", "Dasi", "Sabuk", "Sepatu"], a: 1, p: "「ネクタイ」 berarti dasi." },
+  { q: "「なんじ」の意味は？", o: ["Hari apa", "Tanggal berapa", "Bulan berapa", "Jam berapa"], a: 3, p: "「なんじ」 berarti jam berapa." },
+  { q: "「ホラー」の意味は？", o: ["Komedi", "Romantis", "Horor", "Animasi"], a: 2, p: "「ホラー」 berarti horor." },
+  { q: "「かいしゃいん」の意味は？", o: ["Pegawai perusahaan", "Pelajar", "Guru", "Peserta magang"], a: 0, p: "「かいしゃいん」 berarti pegawai perusahaan." },
+  { q: "「バドミントン」の意味は？", o: ["Bulu tangkis", "Tenis", "Sepak bola", "Voli"], a: 0, p: "「バドミントン」 berarti bulu tangkis." },
+  { q: "「かさ」の意味は？", o: ["Payung", "Topi", "Tas", "Sepatu"], a: 0, p: "「かさ」 berarti payung." },
+  { q: "「りょう」の意味は？", o: ["Kantor", "Asrama", "Pabrik", "Gudang"], a: 1, p: "「りょう」 berarti asrama." },
+  { q: "「おてら」の意味は？", o: ["Sekolah", "Kuil", "Rumah", "Kantor"], a: 1, p: "「おてら」 berarti kuil." },
+  { q: "「おととし」の意味は？", o: ["Tahun ini", "Tahun depan", "Dua tahun lalu", "Tahun lalu"], a: 2, p: "「おととし」 berarti dua tahun lalu." },
+  { q: "「けんしゅうせい」の意味は？", o: ["Peserta magang", "Orang asing", "Karyawan", "Pelajar"], a: 0, p: "「けんしゅうせい」 berarti peserta magang." },
+  { q: "「あります」の意味は？", o: ["Ada (orang)", "Pergi", "Datang", "Ada (benda mati)"], a: 3, p: "「あります」 berarti ada, untuk benda mati." },
+  { q: "「べんきょうします」の意味は？", o: ["Bekerja", "Tidur", "Belajar", "Istirahat"], a: 2, p: "「べんきょうします」 berarti belajar." },
+  { q: "「スプーン」の意味は？", o: ["Garpu", "Sendok", "Pisau", "Sumpit"], a: 1, p: "「スプーン」 berarti sendok." },
+  { q: "「かばん」の意味は？", o: ["Kunci", "Kertas", "Sepatu", "Tas"], a: 3, p: "「かばん」 berarti tas." },
+  { q: "「カラオケ」の意味は？", o: ["Karaoke", "Konser", "Pesta", "Musik"], a: 0, p: "「カラオケ」 berarti karaoke." },
+  { q: "「デパート」の意味は？", o: ["Pasar", "Toko buku", "Department store", "Kantor pos"], a: 2, p: "「デパート」 berarti department store." },
+  { q: "「ペンチ」の意味は？", o: ["Obeng", "Palu", "Tang", "Kunci pas"], a: 2, p: "「ペンチ」 berarti tang." },
+  { q: "「きょねん」の意味は？", o: ["Tahun ini", "Tahun lalu", "Tahun depan", "Dua tahun lalu"], a: 1, p: "「きょねん」 berarti tahun lalu." },
+  { q: "「ショッピングセンター」の意味は？", o: ["Pusat perbelanjaan", "Kantor pos", "Bank", "Restoran"], a: 0, p: "「ショッピングセンター」 berarti pusat perbelanjaan." },
+  { q: "「メモちょう」の意味は？", o: ["Buku catatan kecil", "Buku pelajaran", "Buku tulis", "Kamus"], a: 0, p: "「メモちょう」 berarti buku catatan kecil." },
+  { q: "「くつ」の意味は？", o: ["Topi", "Baju", "Celana", "Sepatu"], a: 3, p: "「くつ」 berarti sepatu." },
+  { q: "「しごと」の意味は？", o: ["Sekolah", "Tidur", "Libur", "Pekerjaan"], a: 3, p: "「しごと」 berarti pekerjaan." },
+  { q: "「ピアノ」の意味は？", o: ["Gitar", "Drum", "Biola", "Piano"], a: 3, p: "「ピアノ」 berarti piano." },
+  { q: "「インドネシアじん」の意味は？", o: ["Orang India", "Orang Jepang", "Orang Indonesia", "Orang China"], a: 2, p: "「インドネシアじん」 berarti orang Indonesia." },
+  { q: "「ビール」の意味は？", o: ["Sake", "Teh", "Bir", "Jus"], a: 2, p: "「ビール」 berarti bir." },
+  { q: "「どんな」の意味は？", o: ["Siapa", "Di mana", "Yang bagaimana", "Berapa"], a: 2, p: "「どんな」 berarti yang bagaimana atau seperti apa." },
+  { q: "「そこ」の意味は？", o: ["Di sini", "Di situ", "Di sana", "Ke mana"], a: 1, p: "「そこ」 berarti di situ." },
+  { q: "「ローマじ」の意味は？", o: ["Huruf Latin", "Huruf Jepang", "Huruf China", "Huruf Korea"], a: 0, p: "「ローマじ」 berarti huruf Latin." },
+  { q: "「かぞく」の意味は？", o: ["Teman", "Senior", "Junior", "Keluarga"], a: 3, p: "「かぞく」 berarti keluarga." },
+  { q: "「がんばります」の意味は？", o: ["Beristirahat", "Bekerja", "Belajar", "Berusaha/bersemangat"], a: 3, p: "「がんばります」 berarti berusaha atau bersemangat." },
+  { q: "「ラジカセ」の意味は？", o: ["Radio", "Televisi", "Radio kaset", "Mesin fotokopi"], a: 2, p: "「ラジカセ」 berarti radio kaset." },
+  { q: "「トイレ」の意味は？", o: ["Dapur", "Kantin", "Toilet", "Gudang"], a: 2, p: "「トイレ」 berarti toilet." },
+  { q: "「おてあらい」の意味は？", o: ["Dapur", "Kamar mandi", "Gudang", "Toilet"], a: 3, p: "「おてあらい」 berarti toilet." },
+  { q: "「しょくどう」の意味は？", o: ["Dapur", "Kantin", "Gudang", "Ruang kelas"], a: 1, p: "「しょくどう」 berarti kantin." },
+  { q: "「タクシー」の意味は？", o: ["Taksi", "Bus", "Kereta", "Pesawat"], a: 0, p: "「タクシー」 berarti taksi." },
+  { q: "「いつ」の意味は？", o: ["Di mana", "Kapan", "Siapa", "Berapa"], a: 1, p: "「いつ」 berarti kapan." },
+  { q: "「サッカー」の意味は？", o: ["Sepak bola", "Tenis", "Bulu tangkis", "Voli"], a: 0, p: "「サッカー」 berarti sepak bola." }
+];
+
+const EXAM_CONFIG = {
+  idManual: '',
+  namaManual: ''
+};
+
+function generateExamFingerprint() {
+  const str = JSON.stringify(QUESTIONS.map(q => ({ q: q.q, o: q.o, a: q.a })));
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash = hash & hash;
+  }
+  return 'UJIAN-' + Math.abs(hash).toString(36).toUpperCase();
+}
+
+function getExamInfo() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlUjian = urlParams.get('ujian');
+  const urlNama = urlParams.get('nama');
+
+  if (urlUjian) {
+    return { id: urlUjian.replace(/[^a-zA-Z0-9_\-]/g, ''), nama: urlNama || urlUjian, auto: false };
+  }
+  if (EXAM_CONFIG.idManual) {
+    return { id: EXAM_CONFIG.idManual, nama: EXAM_CONFIG.namaManual || EXAM_CONFIG.idManual, auto: false };
+  }
+  const fp = generateExamFingerprint();
+  return { id: fp, nama: `Ujian ${fp.replace('UJIAN-', '')}`, auto: true };
+}
+
+let CURRENT_EXAM = getExamInfo();
+
+function updateSessionUI() {
+  document.getElementById('session-id-display').textContent = CURRENT_SESSION;
+  
+  const box = document.querySelector('.session-box');
+  if (box && !document.getElementById('exam-info-display')) {
+    const div = document.createElement('div');
+    div.id = 'exam-info-display';
+    div.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px dashed #dde1ff;font-size:0.85em;color:#555;';
+    div.innerHTML = `📝 Ujian: <strong style="color:#667eea;">${CURRENT_EXAM.nama}</strong><br>
+      <span style="font-size:0.9em;color:#888;">ID: <code>${CURRENT_EXAM.id}</code>
+      ${CURRENT_EXAM.auto ? '(otomatis dari soal)' : '(manual)'}</span>`;
+    box.appendChild(div);
+  }
+}
+
+function copySessionLink() {
+  const url = new URL(window.location.href);
+  url.searchParams.set('sesi', CURRENT_SESSION);
+  url.searchParams.set('ujian', CURRENT_EXAM.id);
+  url.searchParams.set('nama', CURRENT_EXAM.nama);
+  const link = url.toString();
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => {
+      alert('✅ Link Ujian Berhasil Disalin!\n\n📝 Ujian: ' + CURRENT_EXAM.nama
+        + '\n🗂️ ID: ' + CURRENT_EXAM.id
+        + '\n🔗 Sesi: ' + CURRENT_SESSION
+        + '\n\nLink:\n' + link);
+    }).catch(() => prompt('Salin link ini secara manual:', link));
+  } else {
+    prompt('Salin link ini secara manual:', link);
+  }
+}
+
+const LABELS = ['A','B','C','D'];
+let current = 0, score = 0, answered = false;
+let order = [], userAnswers = [], examMode = false;
+let timerInterval = null, timeLeft = 0;
+let currentQ = null;
+
+function getQuestionTime(q) {
+  if (q.t && q.t > 0) return Math.max(CONFIG.minTimePerQuestion, q.t);
+  if (CONFIG.timePerQuestion > 0) return CONFIG.timePerQuestion;
+  const qLen = (q.q || '').length;
+  const oLen = (q.o || []).reduce((s, o) => s + (o || '').length, 0);
+  const totalLen = qLen + oLen;
+  const extra = Math.max(0, Math.ceil((totalLen - 80) / 20));
+  return Math.min(CONFIG.minTimePerQuestion + extra, CONFIG.maxTimePerQuestion);
+}
+
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e) { audioCtx = null; }
+  }
+}
+function playTone(freq, duration, type='sine', vol=0.15) {
+  if (!CONFIG.soundEnabled || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + duration);
+}
+function soundCorrect() { initAudio(); playTone(660,0.12,'sine'); setTimeout(()=>playTone(880,0.18,'sine'),110); }
+function soundWrong()   { initAudio(); playTone(220,0.25,'sawtooth',0.12); }
+function soundTick()    { if (!CONFIG.soundEnabled || !audioCtx) return; playTone(1000,0.05,'square',0.05); }
+function soundCountdownBeep() { initAudio(); playTone(520, 0.15, 'sine', 0.18); }
+function soundCountdownGo()   { initAudio(); playTone(660,0.10,'sine'); setTimeout(()=>playTone(880,0.12,'sine'),90); setTimeout(()=>playTone(1100,0.20,'sine'),180); }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  ['menu-screen','quiz-screen','result-screen','lb-screen'].forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+    document.getElementById(s).classList.remove('show');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'result-screen') document.getElementById(id).classList.add('show');
+}
+
+function runCountdown(callback) {
+  const overlay = document.getElementById('countdown-overlay');
+  const numEl   = document.getElementById('countdown-number');
+  const hintEl  = document.getElementById('countdown-hint');
+
+  overlay.classList.add('show');
+  hintEl.textContent = 'Bersiap…';
+
+  const seq = ['3', '2', '1', 'MULAI!'];
+  let i = 0;
+
+  const tick = () => {
+    if (i >= seq.length) {
+      overlay.classList.remove('show');
+      setTimeout(callback, 350);
+      return;
+    }
+    const label = seq[i];
+    numEl.textContent = label;
+    numEl.classList.remove('pop', 'go');
+    void numEl.offsetWidth;
+    if (label === 'MULAI!') {
+      numEl.classList.add('go');
+      soundCountdownGo();
+      hintEl.textContent = 'Semoga berhasil! 🎌';
+    } else {
+      soundCountdownBeep();
+      hintEl.textContent = 'Bersiap…';
+    }
+    numEl.classList.add('pop');
+    i++;
+    setTimeout(tick, 1000);
+  };
+  tick();
+}
+
+function startQuiz(isExam) {
+  studentName = document.getElementById('student-name').value.trim();
+  studentClass = document.getElementById('student-class').value.trim();
+  
+  if (!studentName || !studentClass) {
+    alert("Mohon isi Nama dan Kelas terlebih dahulu!");
+    return;
+  }
+
+  if (QUESTIONS.length === 0) { 
+    alert('Belum ada soal. Silakan isi data soal terlebih dahulu di dalam kode HTML pada bagian QUESTIONS.'); 
+    return; 
+  }
+  
+  initAudio();
+  examMode = isExam;
+
+  runCountdown(() => {
+    current = 0; score = 0; answered = false;
+    userAnswers = [];
+    order = CONFIG.shuffleQuestions
+      ? shuffle(QUESTIONS.map((_, i) => i))
+      : QUESTIONS.map((_, i) => i);
+    showScreen('quiz-screen');
+    renderQuestion();
+  });
+}
+
+function renderQuestion() {
+  answered = false;
+  const qIdx = order[current];
+  let q = QUESTIONS[qIdx];
+  let options = q.o.slice();
+  let correct = q.a;
+
+  if (CONFIG.shuffleOptions) {
+    const pairs = options.map((opt, i) => ({ opt, isCorrect: i === correct }));
+    const shuffled = shuffle(pairs);
+    options = shuffled.map(p => p.opt);
+    correct = shuffled.findIndex(p => p.isCorrect);
+  }
+
+  q = { ...q, o: options, a: correct };
+  currentQ = q;
+
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('progress-text').textContent = `Soal ${current + 1} / ${order.length}`;
+  document.getElementById('score-text').textContent = `Skor: ${score}`;
+  document.getElementById('progress-fill').style.width = `${(current / order.length) * 100}%`;
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="label">${LABELS[i]}.</span> <span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, q);
+    container.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+  document.getElementById('next-btn').disabled = true;
+  document.getElementById('next-btn').textContent = current === order.length - 1 ? 'Lihat Hasil →' : 'Lanjut →';
+
+  startTimer(q);
+}
+
+function startTimer(q) {
+  clearInterval(timerInterval);
+  const timerEl = document.getElementById('timer-display');
+  const total = getQuestionTime(q);
+  if (total <= 0) { timerEl.style.display = 'none'; return; }
+  timerEl.style.display = 'inline-block';
+  timeLeft = total;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 5 && timeLeft > 0) soundTick();
+    if (timeLeft <= 0) { clearInterval(timerInterval); timeOut(); }
+  }, 1000);
+}
+function updateTimerDisplay() {
+  const el = document.getElementById('timer-display');
+  el.textContent = `⏱️ ${timeLeft}s`;
+  el.classList.toggle('warning', timeLeft <= 5);
+}
+
+function timeOut() {
+  if (answered) return;
+  answered = true;
+  const q = currentQ;
+  const qIdx = order[current];
+  userAnswers.push({ qIdx, selected: -1, correct: q.a, isCorrect: false, timedOut: true });
+
+  document.querySelectorAll('.option').forEach((el, i) => {
+    el.classList.add('disabled');
+    if (i === q.a) el.classList.add('correct');
+  });
+
+  if (!examMode) {
+    soundWrong();
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback show wrong';
+    fb.innerHTML = `⏰ Waktu habis! Jawaban benar: <b>${LABELS[q.a]}. ${q.o[q.a]}</b>${q.p ? `<small>💡 ${q.p}</small>` : ''}`;
+  }
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('score-text').textContent = `Skor: ${score}`;
+}
+
+function selectAnswer(selected, q) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const qIdx = order[current];
+  const correct = q.a;
+  const options = document.querySelectorAll('.option');
+
+  if (examMode) {
+    options.forEach((el, i) => {
+      el.classList.add('disabled');
+      if (i === selected) el.classList.add('selected');
+    });
+    if (selected === correct) score++;
+    userAnswers.push({ qIdx, selected, correct, isCorrect: selected === correct });
+  } else {
+    options.forEach((el, i) => {
+      el.classList.add('disabled');
+      if (i === correct) el.classList.add('correct');
+      if (i === selected && i !== correct) el.classList.add('wrong');
+    });
+    const isCorrect = selected === correct;
+    if (isCorrect) { score++; soundCorrect(); } else soundWrong();
+    userAnswers.push({ qIdx, selected, correct, isCorrect });
+
+    const fb = document.getElementById('feedback');
+    fb.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+    fb.innerHTML = isCorrect
+      ? `✅ Benar!${q.p ? `<small>💡 ${q.p}</small>` : ''}`
+      : `❌ Salah. Jawaban benar: <b>${LABELS[correct]}. ${q.o[correct]}</b>${q.p ? `<small>💡 ${q.p}</small>` : ''}`;
+  }
+
+  document.getElementById('score-text').textContent = `Skor: ${score}`;
+  document.getElementById('next-btn').disabled = false;
+}
+
+document.getElementById('next-btn').onclick = () => {
+  current++;
+  if (current >= order.length) showResult();
+  else renderQuestion();
+};
+
+function showResult() {
+  clearInterval(timerInterval);
+  showScreen('result-screen');
+  const pct = Math.round((score / order.length) * 100);
+  document.getElementById('final-score').textContent = `${score} / ${order.length}`;
+  let msg = '';
+  if (pct >= 90) msg = '🌟 Luar biasa! Pemahaman kamu sangat bagus!';
+  else if (pct >= 70) msg = '👍 Bagus! Sedikit lagi sempurna.';
+  else if (pct >= 50) msg = '💪 Cukup baik. Terus berlatih!';
+  else msg = '📚 Jangan menyerah. Ulangi dan pelajari lagi!';
+  
+  document.getElementById('final-detail').innerHTML =
+    `${pct}% benar<br>${msg}<br><small style="color:#999;">Sesi: ${CURRENT_SESSION} | Mode: ${examMode ? 'Ujian' : 'Latihan'} | Siswa: ${studentName} (${studentClass})</small>`;
+
+  const list = document.getElementById('review-list');
+  list.innerHTML = '<h3 style="margin-bottom:10px;color:#333;">Review Jawaban &amp; Penjelasan:</h3>';
+  
+  let wrongNumbers = [];
+  userAnswers.forEach((ua, i) => {
+    const q = QUESTIONS[ua.qIdx];
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ua.isCorrect ? 'correct' : 'wrong');
+    const yourAns = ua.selected === -1
+      ? '<span class="no">(tidak dijawab / waktu habis)</span>'
+      : `<span class="${ua.isCorrect ? 'ok' : 'no'}">${LABELS[ua.selected]}. ${q.o[ua.selected]}</span>`;
+    
+    if (!ua.isCorrect) {
+      wrongNumbers.push(i + 1);
+    }
+
+    div.innerHTML = `
+      <div class="review-q">${i + 1}. ${q.q}</div>
+      <div class="review-a">
+        Jawabanmu: ${yourAns}
+        ${!ua.isCorrect ? ` | Benar: <span class="ok">${LABELS[ua.correct]}. ${q.o[ua.correct]}</span>` : ''}
+      </div>
+      ${q.p ? `<div class="review-p">💡 ${q.p}</div>` : ''}`;
+    list.appendChild(div);
+  });
+
+  saveToLeaderboard(score, order.length);
+
+  sendReportToGoogleSheets(score, order.length, pct, wrongNumbers.join(', '));
+}
+
+function sendReportToGoogleSheets(score, total, pct, wrongNumbers) {
+  const statusEl = document.getElementById('send-status');
+  
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('URL_HASIL_DEPLOY')) {
+    statusEl.innerHTML = "⚠️ URL Google Apps Script belum diatur di <code>GOOGLE_SCRIPT_URL</code>.";
+    statusEl.style.color = "red";
+    return;
+  }
+
+  statusEl.textContent = "⏳ Mengirim laporan ke Google Sheets dan Email...";
+  statusEl.style.color = "#667eea";
+
+  const now = new Date();
+  const attemptId = 'ATT-' + now.getTime() + '-' + Math.random().toString(36).substring(2, 6);
+
+  const payload = {
+    sesi: CURRENT_SESSION,
+    ujianId: CURRENT_EXAM.id,
+    ujianNama: CURRENT_EXAM.nama,
+    attemptId: attemptId,
+    tanggal: now.toLocaleDateString('id-ID'),
+    waktu: now.toLocaleTimeString('id-ID'),
+    nama: studentName,
+    kelas: studentClass,
+    kategori: "KOSAKATA BAB 1~35",
+    mode: examMode ? "Ujian" : "Latihan",
+    skor: score,
+    total: total,
+    persentase: pct,
+    detailSalah: wrongNumbers || "Tidak ada"
+  };
+
+  const bodyParams = new URLSearchParams();
+  bodyParams.append('data', JSON.stringify(payload));
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: bodyParams.toString()
+  })
+  .then(async (res) => {
+    const text = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${text}`);
+    let json = null;
+    try { json = JSON.parse(text); } catch(e) { json = { raw: text }; }
+    return json;
+  })
+  .then((json) => {
+    if (json && json.ok === true) {
+      const emailInfo = json.email ? `Email: ${json.email}` : 'Email status tidak diketahui';
+      statusEl.innerHTML = `✅ Laporan berhasil dikirim!<br><small>${emailInfo}</small>`;
+      statusEl.style.color = "#28a745";
+    } else if (json && json.ok === false) {
+      statusEl.innerHTML = `⚠️ Server menolak: ${json.error || 'tidak ada detail'}`;
+      statusEl.style.color = "#dc3545";
+    } else {
+      statusEl.innerHTML = `⚠️ Response tidak dikenali. Cek Apps Script.<br><small>${JSON.stringify(json).slice(0,150)}</small>`;
+      statusEl.style.color = "#dc3545";
+    }
+  })
+  .catch((error) => {
+    console.error('Error kirim laporan!', error);
+    statusEl.innerHTML = `❌ Gagal kirim laporan: ${error.message}<br><small>Periksa CORS & URL Apps Script.</small>`;
+    statusEl.style.color = "red";
+  });
+}
+
+function getLeaderboard() {
+  try { return JSON.parse(localStorage.getItem(CONFIG.leaderboardKey)) || []; }
+  catch(e) { return []; }
+}
+function saveToLeaderboard(sc, total) {
+  const entry = {
+    score: sc, total: total,
+    pct: Math.round((sc / total) * 100),
+    mode: examMode ? 'Ujian' : 'Latihan',
+    date: new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })
+  };
+  const lb = getLeaderboard();
+  lb.push(entry);
+  lb.sort((a, b) => b.pct - a.pct || b.score - a.score);
+  localStorage.setItem(CONFIG.leaderboardKey, JSON.stringify(lb.slice(0, CONFIG.maxLeaderboard)));
+}
+function renderLeaderboard() {
+  const lb = getLeaderboard();
+  const content = document.getElementById('lb-content');
+  if (lb.length === 0) {
+    content.innerHTML = '<p class="lb-empty">Belum ada skor tersimpan.<br>Selesaikan quiz dulu untuk masuk leaderboard!</p>';
+    return;
+  }
+  let html = '<table class="lb-table"><thead><tr><th>#</th><th>Skor</th><th>%</th><th>Mode</th><th>Tanggal</th></tr></thead><tbody>';
+  lb.forEach((e, i) => {
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+    html += `<tr><td>${medal}</td><td>${e.score}/${e.total}</td><td>${e.pct}%</td><td>${e.mode}</td><td>${e.date}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  content.innerHTML = html;
+}
+
+document.getElementById('copy-session-btn').addEventListener('click', copySessionLink);
+
+document.getElementById('start-normal-btn').onclick = () => startQuiz(false);
+document.getElementById('start-exam-btn').onclick = () => startQuiz(true);
+document.getElementById('restart-btn').onclick = () => startQuiz(examMode);
+document.getElementById('back-menu-btn').onclick = () => showScreen('menu-screen');
+document.getElementById('show-lb-btn').onclick = () => { renderLeaderboard(); showScreen('lb-screen'); };
+document.getElementById('lb-back-btn').onclick = () => showScreen('menu-screen');
+document.getElementById('clear-lb-btn').onclick = () => {
+  if (confirm('Hapus semua skor di leaderboard?')) {
+    localStorage.removeItem(CONFIG.leaderboardKey);
+    renderLeaderboard();
+  }
+};
+
+function updateMenuInfo() {
+  const n = QUESTIONS.length;
+  document.getElementById('menu-subtitle').textContent = `${n} Soal • Sumber: KOSAKATA BAB 1~35`;
+  document.getElementById('timer-badge').textContent = `⏱️ Min ${CONFIG.minTimePerQuestion}s (adaptif)`;
+}
+
+updateMenuInfo();
+updateSessionUI(); 
+showScreen('menu-screen');
+</script>
+</body>
+</html>
